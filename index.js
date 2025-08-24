@@ -1,6 +1,7 @@
 const input = document.querySelector(".nickname");
 const btn = document.querySelector(".saveBtn");
 const popup = document.querySelector(".popup");
+const fightBtn = document.querySelector(".fight-btn");
 
 if (!btn) {
   console.log("d");
@@ -14,6 +15,7 @@ if (!btn) {
     }
     localStorage.setItem("userNick", nick);
     popup.classList.toggle("hidden");
+    fightBtn.classList.toggle("hidden");
     alert("Ник сохранён");
   });
 }
@@ -24,5 +26,5 @@ document.addEventListener("DOMContentLoaded", () => {
   const nickSpan = document.getElementById("nick");
   if (!nickSpan) return;
   const saved = localStorage.getItem("userNick");
-  nickSpan.textContent = saved ? saved : "guest"; // либо оставьте пустым
+  nickSpan.textContent = saved ? saved : "guest";
 });
